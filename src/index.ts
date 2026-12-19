@@ -23,6 +23,13 @@ const app = new App({
         await say(`Ask your question`);
     });
 
+    app.event("")
+
+    app.message('my id', async ({ message, say }) => {
+        if ('user' in message) {
+            await say({ text: `Your ID: ${message.user}` });
+        }
+    });
 
     await app.start(process.env.PORT || 3000);
 
